@@ -19,3 +19,5 @@ The Windows policy rejects separators, common disallowed characters, standard de
 ## Reproduced case
 
 [LibreChat #21460](https://github.com/LibreChat-AI/LibreChat/issues/21460): the reported path expression works for POSIX input but embeds the full drive path with native Windows input. The smoke reproduced that expression with a synthetic filename on Windows, confirmed the generated name was rejected by the filesystem, and confirmed the basename version could create a test file. It did not run the full FADE benchmark.
+
+For chat/document exporters, pass the final proposed names (after applying the application's sanitizer). A document titled CON exports to CON.md under a separator-only sanitizer and still conflicts with a Windows device name. The Markdown regression covers all 22 documented device stems, mixed case and six ordinary-name controls. It checks the proposed filenames without opening reserved devices or running the application. See [MyOwnAI #10](https://github.com/MuhammadAhmadRaza087/MyOwnAI/issues/10).

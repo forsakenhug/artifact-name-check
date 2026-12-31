@@ -45,3 +45,14 @@ test('CLI reports 0/1/2 and leaves inventory untouched', () => {
     }
   } finally {fs.unlinkSync(file); fs.rmdirSync(dir);}
 });
+
+test('validates Markdown export names for all documented Windows device stems', () => {
+  const reserved = ['CON','PRN','AUX','NUL',
+    ...Array.from({length:9}, (_,i)=>'COM'+(i+1)),
+    ...Array.from({length:9}, (_,i)=>'LPT'+(i+1))];
+  const rows=reserved.map((name,i)=>row((i%2?name.toLowerCase():name)+'.md', 'title-'+i));
+  const controls=['COM0.md','COM10.md','console.md','nulled.md','a.nul.md','CONversation.md'].map(n=>row(n));
+  assert.equal(checkNames(rows,'windows').length,22);
+  assert.deepEqual(checkNames(controls,'windows'),[]);
+  assert.deepEqual(checkNames(rows,'posix'),[]);
+});
